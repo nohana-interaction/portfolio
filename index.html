@@ -100,6 +100,22 @@ header{justify-content:flex-end}
 .work>a{display:block;text-decoration:none}
 @media(max-width:1050px) and (min-width:701px){:root{--margin:clamp(76px,13vw,180px)}.page-about{--photo-width:calc((100vw - 2 * var(--margin) - 8vw)/2)}}
 @media(max-width:440px){.work .line{grid-template-columns:minmax(0,1fr)}.work .line small{justify-self:end}.page-about .portrait{width:100%}}
+
+/* Mobile-only spacing and portrait (0.17.2). Desktop remains unchanged. */
+@media (max-width:700px){
+  header,main,footer{padding-right:24px}
+  .page-about .portrait{
+    display:block;
+    width:100%;
+    max-width:100%;
+    height:auto;
+    aspect-ratio:4/5;
+    min-height:0;
+    max-height:60dvh;
+    object-fit:cover;
+    object-position:center;
+  }
+}
 </style></head><body><header><div id="menuGroup"><button id="menu" aria-label="メニューを展開" aria-expanded="false"><i class="shape circle about"></i><i class="shape works"></i><i class="shape triangle daily"></i></button><nav id="nav" inert><button class="about" onclick="go('about')" aria-label="ABOUT"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="curve" d="M10 58 Q50 103 90 58"/></defs><text fill="white" font-size="13" letter-spacing="1.5" font-weight="bold" style="fill:#fff;stroke:none"><textPath href="#curve" startOffset="50%" text-anchor="middle">ABOUT</textPath></text></svg></button><button class="works" onclick="go('works')" aria-label="WORKS"><svg viewBox="0 0 100 100" aria-hidden="true"><text x="12" y="25" fill="white" font-size="13" letter-spacing="1.5" font-weight="bold">WORKS</text></svg></button><button class="daily" onclick="go('daily')" aria-label="DAILY"><svg viewBox="0 0 100 100" aria-hidden="true"><text transform="translate(38 82) rotate(-63.435)" fill="white" font-size="13" letter-spacing="1.5" font-weight="bold">DAILY</text></svg></button></nav></div></header><aside class="rail" aria-label="ページナビゲーション"><div class="rail-lane"><div class="rail-track"></div></div><div class="rail-lane down"><div class="rail-track"></div></div></aside><main id="main"></main><footer><span id="footer-credit"></span><span id="footer-version"></span></footer><script>
 'use strict';
 const CMS = /* CMS_DATA */ null;
@@ -151,7 +167,7 @@ function period(w){
 function sorted(list,field){return [...list].sort((a,b)=>String(b[field]||b.publishedAt||'').localeCompare(String(a[field]||a.publishedAt||''))||String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))||String(a.id).localeCompare(String(b.id)));}
 const works=sorted(data.works||[],'startDate'),daily=sorted(data.daily||[],'date');
 const tags=w=>Array.isArray(w.categories)?w.categories.filter(c=>categories.slice(1).includes(c)):[];
-const ver=String(settings.version||'0.17.1').replace(/^Ver\.?\s*/i,'');
+const ver=String(settings.version||'0.17.2').replace(/^Ver\.?\s*/i,'');
 const credit=esc(settings.credit||'Designed & Developed by Haana Ichino.'),copyright=esc(settings.copyright||'© 2026 Haana Ichino.');
 document.title=settings.siteName||'Haana Ichino';
 document.getElementById('footer-credit').innerHTML=credit+'<br>'+copyright;
